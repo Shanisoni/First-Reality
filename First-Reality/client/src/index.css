@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Bento+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-display: 'Bento Sans', 'Plus Jakarta Sans', sans-serif;
+
+    /* Modern SaaS Palette - Deep Indigo & Vibrant Cyan */
+    --background: 0 0% 100%;
+    --foreground: 224 71.4% 4.1%;
+    
+    --primary: 244.5 74.3% 54.3%; /* #4f46e5 */
+    --primary-foreground: 210 20% 98%;
+    
+    --accent: 187.2 92.4% 44.5%; /* #06b6d4 */
+    --accent-foreground: 220 14.3% 95.9%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 224 71.4% 4.1%;
+    --card-border: 220 13% 91%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71.4% 4.1%;
+    
+    --secondary: 220 14.3% 95.9%;
+    --secondary-foreground: 220.9 39.3% 11%;
+    
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 46.1%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 20% 98%;
+    
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 244.5 74.3% 54.3%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 224 71.4% 4.1%;
+    --foreground: 210 20% 98%;
+    
+    --primary: 244.5 74.3% 54.3%;
+    --primary-foreground: 210 20% 98%;
+    
+    --accent: 187.2 92.4% 44.5%;
+    --accent-foreground: 220 14.3% 95.9%;
+
+    --card: 224 71.4% 4.1%;
+    --card-foreground: 210 20% 98%;
+    --card-border: 215 27.9% 16.9%;
+    
+    --popover: 224 71.4% 4.1%;
+    --popover-foreground: 210 20% 98%;
+    
+    --secondary: 215 27.9% 16.9%;
+    --secondary-foreground: 210 20% 98%;
+    
+    --muted: 215 27.9% 16.9%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+    
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 20% 98%;
+    
+    --border: 215 27.9% 16.9%;
+    --input: 215 27.9% 16.9%;
+    --ring: 244.5 74.3% 54.3%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight text-balance;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-background/40 backdrop-blur-md border border-border/50 shadow-sm transition-all duration-300;
+  }
+  
+  .glass-panel-hover {
+    @apply hover:bg-background/60 hover:border-primary/20 hover:shadow-lg hover:shadow-primary/5;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-primary via-accent to-primary bg-[length:200%_auto] animate-gradient;
+  }
+  
+  .section-container {
+    @apply container mx-auto px-6 py-16 md:py-24;
+  }
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient {
+  animation: gradient 8s linear infinite;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-muted/50 rounded-full hover:bg-muted transition-colors;
+}
